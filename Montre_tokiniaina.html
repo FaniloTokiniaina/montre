@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Montre tokiniaina</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #101820;
+    color: white;
+    font-family: Arial, sans-serif;
+    transition: 0.4s;
+}
+
+body.light {
+    background: #e9edf2;
+    color: #172b40;
+}
+
+h1 {
+    margin-bottom: 35px;
+    letter-spacing: 4px;
+    font-size: 25px;
+}
+
+.watch {
+    position: relative;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #343c45, #080c12);
+    border: 10px solid #aeb9c5;
+    box-shadow:
+        0 0 0 5px #343d47,
+        0 25px 60px rgba(0,0,0,0.7),
+        inset 0 0 20px #000;
+}
+
+.dial {
+    position: absolute;
+    inset: 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #1c2b3a, #070c13);
+    border: 2px solid #71808d;
+}
+
+.number {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 21px;
+    font-weight: bold;
+    color: #e5eaf0;
+}
+
+.n12 { top: 12%; }
+.n3 { left: 88%; }
+.n6 { top: 88%; }
+.n9 { left: 12%; }
+
+.brand {
+    position: absolute;
+    top: 28%;
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #64b5f6;
+}
+
+.date {
+    position: absolute;
+    top: 63%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    color: white;
+    background: #253545;
+    padding: 5px 12px;
+    border-radius: 5px;
+}
+
+.hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom;
+    border-radius: 10px;
+    z-index: 5;
+}
+
+.hour {
+    width: 7px;
+    height: 75px;
+    background: #f1f4f7;
+}
+
+.minute {
+    width: 5px;
+    height: 105px;
+    background: #64b5f6;
+}
+
+.second {
+    width: 2px;
+    height: 115px;
+    background: #ed5353;
+}
+
+.center {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: #ed5353;
+    border: 3px solid white;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+.digital {
+    margin-top: 35px;
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+#theme {
+    margin-top: 25px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    background: #64b5f6;
+    color: #101820;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+body.light .watch {
+    background: linear-gradient(145deg, #f1f1f1, #8e9aa7);
+}
+
+body.light .dial {
+    background: radial-gradient(circle, #ffffff, #dce4ed);
+}
+
+body.light .number {
+    color: #172b40;
+}
+
+body.light .hour {
+    background: #172b40;
+}
+
+body.light .date {
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<h1>PREMIUM WATCH</h1>
+
+<div class="watch">
+    <div class="dial">
+
+        <div class="number n12">12</div>
+        <div class="number n3">3</div>
+        <div class="number n6">6</div>
+        <div class="number n9">9</div>
+
+        <div class="brand">LUXURY</div>
+
+        <div class="date" id="date">27 NOV</div>
+
+        <div class="hand hour" id="hour"></div>
+        <div class="hand minute" id="minute"></div>
+        <div class="hand second" id="second"></div>
+
+        <div class="center"></div>
+
+    </div>
+</div>
+
+<div class="digital" id="digital">00:00:00</div>
+
+<button id="theme">Changer le thème</button>
+
+<script>
+function updateClock() {
+    const now = new Date();
+
+    const h = now.getHours();
+    const m = now.getMinutes();
+    const s = now.getSeconds();
+
+    document.getElementById("hour").style.transform =
+        `translateX(-50%) rotate(${(h % 12) * 30 + m * 0.5}deg)`;
+
+    document.getElementById("minute").style.transform =
+        `translateX(-50%) rotate(${m * 6 + s * 0.1}deg)`;
+
+    document.getElementById("second").style.transform =
+        `translateX(-50%) rotate(${s * 6}deg)`;
+
+    document.getElementById("digital").textContent =
+        [h, m, s].map(v => String(v).padStart(2, "0")).join(":");
+
+    document.getElementById("date").textContent =
+        now.toLocaleDateString("fr-FR", {
+            day: "2-digit",
+            month: "short"
+        }).toUpperCase();
+}
+
+setInterval(updateClock, 1000);
+updateClock();
+
+document.getElementById("theme").addEventListener("click", () => {
+    document.body.classList.toggle("light");
+});
+</script>
+
+</body>
+</html>
